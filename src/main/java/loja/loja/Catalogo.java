@@ -17,7 +17,22 @@ public class Catalogo {
     return instance;
   }
   public void addProduto(String nome, String desc, BigDecimal preco) {
-    
+    if (nome == null) {
+      return;
+    }
+    for (Item i : itens) {
+      String itemNome = i.getItem();
+      if (i instanceof Kit) {
+        int idx = itemNome.indexOf(" (");
+        if (idx != -1) {
+          itemNome = itemNome.substring(0, idx);
+        }
+      }
+      if (itemNome.equals(nome)) {
+        return;
+      }
+    }
+    itens.add(new Produto(nome, desc, preco));
   }
   public void addKit(String nome) {
     
