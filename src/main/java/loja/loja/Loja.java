@@ -21,9 +21,9 @@ public class Loja {
     catalogo.remFromKit(item, kit);
   }
   public BigDecimal getPreco(String item) {
-    return catalogo.getPreco(item).
+    return catalogo.getPreco(item);
   }
   public String getKitComposition(String kit) {
-    return catalogo.getKitComposition(kit).
+    return catalogo.getKitComposition(kit);
   }
 }
