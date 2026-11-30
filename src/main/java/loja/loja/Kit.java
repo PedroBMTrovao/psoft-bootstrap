@@ -17,6 +17,10 @@ public class Kit implements Item {
   public void remove(Item item) {
     
   }
+  // Adicionado fora do modelo, é possível fazer sem, mas é mais demorado
+  public String getNome() {
+    return nome;
+  }
   @Override
   public BigDecimal getPreco() {
     
