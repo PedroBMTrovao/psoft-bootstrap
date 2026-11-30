@@ -11,9 +11,11 @@ public class Produto implements Item {
     this.desc = desc;
     this.preco = preco;
   }
+  @Override
   public BigDecimal getPreco() {
     return preco;
   }
+  @Override
   public String getItem() {
     return nome;
   }
