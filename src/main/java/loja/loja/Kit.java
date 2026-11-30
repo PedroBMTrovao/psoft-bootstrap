@@ -12,21 +12,32 @@ public class Kit implements Item {
     this.itens = new ArrayList<>();
   }
   public void add(Item item) {
-    
+    this.itens.add(item);
   }
   public void remove(Item item) {
-    
-  }
-  // Adicionado fora do modelo, é possível fazer sem, mas é mais demorado
-  public String getNome() {
-    return nome;
+    this.itens.remove(item);
   }
   @Override
   public BigDecimal getPreco() {
-    
+    BigDecimal total = BigDecimal.ZERO;
+    for (Item item : itens) {
+        total = total.add(item.getPreco());
+    }
+    return total;
   }
   @Override
   public String getItem() {
-    
+    if (itens.isEmpty()) {
+      return nome;
+    }
+    String resultado = nome + " (";
+    for (int i = 0; i < itens.size(); i++) {
+      resultado += itens.get(i).getItem();
+      if (i < itens.size() - 1) {
+        resultado += ", ";
+      }
+    }
+    resultado += ")";
+    return resultado;
   }
 }
