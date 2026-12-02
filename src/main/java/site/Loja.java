@@ -49,4 +49,7 @@ public class Loja {
     public void setCodigoPromocional(String codigo) {
         this.codigoPromocional = codigo;
     }
+    public Set<String> getRegioes() {
+        return fretes.keySet();
+    }
 }
